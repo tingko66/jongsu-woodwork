@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 14 148 84" width="148" height="84">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&amp;display=swap');</style>
+  <!-- 시안 C 머리글용: 테이블 위의 JS + 테이블 아래 studio (작게 보여도 읽히도록 글자를 키움) -->
+  <text x="110" y="54" text-anchor="middle" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" font-weight="600" font-size="48" fill="#770f00" letter-spacing="2">JS</text>
+  <rect x="40" y="60" width="140" height="7" rx="2" fill="#a0673a"/>
+  <g stroke="#a0673a" stroke-width="5" stroke-linecap="round">
+    <path d="M54 67 L48 92"/>
+    <path d="M166 67 L172 92"/>
+  </g>
+  <text x="110" y="91" text-anchor="middle" font-family="Montserrat, 'Century Gothic', Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="3" fill="#3a2a22">studio</text>
+</svg>

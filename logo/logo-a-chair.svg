@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="260" height="80">
+  <!-- 시안 A: 옆에서 본 의자 + JS 글자 -->
+  <g fill="none" stroke="#770f00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 8 L27 72"/>
+    <path d="M24 44 L58 44"/>
+    <path d="M54 44 L58 72"/>
+    <path d="M23 18 L32 18"/>
+    <path d="M23.8 28 L32 28"/>
+  </g>
+  <text x="72" y="56" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="#770f00">JS</text>
+  <text x="144" y="56" font-family="'Century Gothic', Futura, Arial, sans-serif" font-size="26" fill="#3a2a22">studio</text>
+</svg>

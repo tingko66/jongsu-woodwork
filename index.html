@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS studio</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* 첫 화면 전용: 머리글이 사진 위에 투명하게 떠 있어요 */
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .site-header { position: fixed; top: 0; left: 0; right: 0; background: transparent; border-bottom: 0; }
+  .site-header .in { max-width: none; padding: 0 22px 0 4px; }
+  .site-header .gnb > li > a { color: #fff; }
+  .site-header .gnb > li:hover > a { color: #fff; opacity: .75; }
+  .hero { position: relative; height: 100vh; scroll-snap-align: start; background: #ddd center / cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.05); }
+  .cafe-btn { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); z-index: 2;
+    background: rgba(255,255,255,.2); color: #fff; font-size: 14px; padding: 6px 22px; border-radius: 30px; }
+  .cafe-btn:hover { background: rgba(255,255,255,.35); }
+  .hero-dots { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 50; display: flex; flex-direction: column; gap: 9px; transition: opacity .2s; }
+  .hero-dots a { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #fff; }
+  .hero-dots a.on { background: #fff; }
+  .info { margin-top: 0; scroll-snap-align: start; }
+  .site-footer { scroll-snap-align: end; }
+</style>
+</head>
+<body>
+
+<!-- 사진 주소(url)만 바꾸면 내 사진으로 바뀌어요 -->
+<section class="hero" id="h1" style="background-color:#efeded;background-image:url('https://images.unsplash.com/photo-1656403002413-2ac6137237d6?w=1600&q=70&auto=format&fit=crop')"><a class="cafe-btn" data-cafe>카페 바로가기</a></section>
+<section class="hero" id="h2" style="background-image:url('https://images.unsplash.com/photo-1463082459669-fd1ca1692fea?w=1600&q=70&auto=format&fit=crop')"><a class="cafe-btn" data-cafe>카페 바로가기</a></section>
+<section class="hero" id="h3" style="background-image:url('https://images.unsplash.com/photo-1685022515813-c42e8348639b?w=1600&q=70&auto=format&fit=crop')"><a class="cafe-btn" data-cafe>카페 바로가기</a></section>
+<section class="hero" id="h4" style="background-image:url('https://images.unsplash.com/photo-1597960194599-22929afc25b1?w=1600&q=70&auto=format&fit=crop')"><a class="cafe-btn" data-cafe>카페 바로가기</a></section>
+
+<div class="hero-dots">
+  <a href="#h1" class="on" aria-label="1번 사진"></a><a href="#h2" aria-label="2번 사진"></a>
+  <a href="#h3" aria-label="3번 사진"></a><a href="#h4" aria-label="4번 사진"></a>
+</div>
+
+<script src="common.js"></script>
+<script>
+  const heroes = document.querySelectorAll('.hero'), hd = document.querySelectorAll('.hero-dots a'), box = document.querySelector('.hero-dots');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { const i = [...heroes].indexOf(e.target); hd.forEach((d, k) => d.classList.toggle('on', k === i)); }
+  }), { threshold: .6 });
+  heroes.forEach(h => io.observe(h));
+  addEventListener('scroll', () => { box.style.opacity = heroes[3].getBoundingClientRect().bottom < innerHeight * .5 ? 0 : 1; });
+</script>
+</body>
+</html>

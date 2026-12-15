@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- 시안 B: 원형 배지 + 스툴 -->
+  <circle cx="60" cy="60" r="56" fill="#770f00"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#f3e6d8" stroke-width="1.5"/>
+  <text x="60" y="54" text-anchor="middle" font-family="'Century Gothic', Futura, Arial, sans-serif" font-size="32" font-weight="700" fill="#f3e6d8">JS</text>
+  <g fill="none" stroke="#f3e6d8" stroke-width="3" stroke-linecap="round">
+    <path d="M42 70 L78 70"/>
+    <path d="M47 70 L42 92"/>
+    <path d="M73 70 L78 92"/>
+    <path d="M60 70 L60 92"/>
+    <path d="M45 82 L75 82"/>
+  </g>
+  <text x="60" y="106" text-anchor="middle" font-family="'Century Gothic', Futura, Arial, sans-serif" font-size="9" letter-spacing="2" fill="#f3e6d8">studio</text>
+</svg>

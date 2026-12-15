@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의하기</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="contact">
+  <h1>문의하기</h1>
+  <div class="cols">
+    <!-- 왼쪽 둥근 로고 자리: 내 로고 이미지로 바꾸세요 -->
+    <div class="pic"><div style="font-size:96px">JS</div></div>
+
+    <!-- ⚠ 이 양식은 모양만 있어요. '작성하기'를 눌러도 아무 데로도 보내지지 않아요.
+         실제로 받으려면 나중에 서버(예: Supabase)나 폼 서비스와 연결해야 해요. -->
+    <form onsubmit="alert('모양만 있는 양식이에요. 아직 아무 데로도 보내지지 않아요.'); return false;">
+      <label class="t">개인정보 수집 및 이용 동의</label>
+      <div class="agree">
+        <p class="placeholder">여기에는 내 공방의 개인정보 처리방침 전문을 넣어야 해요.</p>
+        <p>&nbsp;</p>
+        <p>제1조 (개인정보의 처리목적)</p>
+        <p class="placeholder">수집 목적: 수강 문의 답변, 상담 연락</p>
+        <p>&nbsp;</p>
+        <p>제2조 (수집 항목)</p>
+        <p class="placeholder">이름, 연락처, 문의 내용</p>
+        <p>&nbsp;</p>
+        <p>제3조 (보유 및 이용 기간)</p>
+        <p class="placeholder">문의 처리 후 O년 보관 뒤 파기</p>
+        <p>&nbsp;</p>
+        <p style="color:#999">※ 개인정보보호위원회 '개인정보 처리방침 만들기' 서비스로 쉽게 만들 수 있어요.</p>
+      </div>
+      <label class="opt" style="margin-top:6px"><input type="checkbox" required> 개인정보 수집 및 이용에 동의합니다.</label>
+
+      <label class="t">문의 유형</label>
+      <label class="opt"><input type="radio" name="type"> 정규반</label>
+      <label class="opt"><input type="radio" name="type"> 짜맞춤 기초반</label>
+      <label class="opt"><input type="radio" name="type"> 짜맞춤 실무반</label>
+      <label class="opt"><input type="radio" name="type"> CNC 가구제작반</label>
+      <label class="opt"><input type="radio" name="type"> 가구 모델링반</label>
+      <label class="opt"><input type="radio" name="type"> 디자인 가구 제작반</label>
+      <label class="opt"><input type="radio" name="type"> 기타 문의</label>
+
+      <label class="t">이름</label>
+      <input type="text">
+
+      <label class="t">연락처</label>
+      <div class="tel"><input type="tel" maxlength="3"><span>-</span><input type="tel" maxlength="4"><span>-</span><input type="tel" maxlength="4"></div>
+
+      <label class="t">내용</label>
+      <textarea></textarea>
+
+      <div class="btn-wrap" style="margin-top:30px"><button class="btn-round" style="background:#fff;cursor:pointer">작성하기</button></div>
+    </form>
+  </div>
+</div>
+<script src="common.js"></script>
+</body>
+</html>
