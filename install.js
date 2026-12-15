@@ -15,7 +15,7 @@
   var isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
   var isIOSSafari = isIOS && /safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|KAKAOTALK|NAVER|Instagram|FBAN/i.test(ua);
   var isChrome = /Chrome\//.test(ua) && !/EdgA|SamsungBrowser|OPR|Whale/i.test(ua) && !isInApp;
-  var deferred = null, sheet, mini;
+  var deferred = null, sheet, mini, opened = false;
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -26,7 +26,8 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
   }
   if (standalone()) { set(K_DONE, '1'); return; }   /* 앱으로 열렸다 = 설치됨 */
-  if (get(K_DONE)) return;
+  /* 「설치됨」 기억이 있어도 끝내지 않습니다: 앱을 지운 뒤 다시 오면 크롬이 설치 신호(beforeinstallprompt)를 다시 보내고,
+     그때 기억을 지우고 단추를 다시 보여 줍니다. */
 
   /* 모양 */
   var css = '' +
@@ -91,8 +92,13 @@
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferred = e;
-    if (sheet && sheet.classList.contains('on')) sheet.innerHTML = body(false);
-    if (!isAndroid && !isIOS && document.readyState !== 'loading') showMini();   /* 컴퓨터 크롬: 작은 단추만 */
+    var wasDone = !!get(K_DONE);
+    if (wasDone) { try { localStorage.removeItem(K_DONE); } catch (x) {} }   /* 앱을 지웠다 = 다시 설치 가능 */
+    if (sheet && sheet.classList.contains('on')) { sheet.innerHTML = body(false); return; }
+    if (document.readyState === 'loading') return;
+    if (!isAndroid && !isIOS) { showMini(); return; }   /* 컴퓨터 크롬: 작은 단추만 */
+    if (wasDone) start();   /* 폰: 예전에 설치했다가 지운 경우, 처음처럼 안내 */
+    else if (!sheet || !sheet.classList.contains('on')) showMini();
   });
   window.addEventListener('appinstalled', function () {
     set(K_DONE, '1'); deferred = null;
@@ -102,6 +108,8 @@
   function start() {
     var mobile = isAndroid || isIOS;
     if (!mobile) { if (deferred) showMini(); return; }
+    if (get(K_DONE)) return;   /* 설치돼 있으면 조용히 — 지웠다면 크롬 신호가 와서 다시 부릅니다 */
+    if (opened) return; opened = true;
     var home = /(^\/$|\/index\.html$)/.test(location.pathname);
     if (get(K_LATER) || !home) { showMini(); return; }
     setTimeout(open, 1200);
