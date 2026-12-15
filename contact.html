@@ -13,9 +13,8 @@
     <!-- 왼쪽 둥근 로고 자리: 내 로고 이미지로 바꾸세요 -->
     <div class="pic"><div style="font-size:96px">JS</div></div>
 
-    <!-- ⚠ 이 양식은 모양만 있어요. '작성하기'를 눌러도 아무 데로도 보내지지 않아요.
-         실제로 받으려면 나중에 서버(예: Supabase)나 폼 서비스와 연결해야 해요. -->
-    <form onsubmit="alert('모양만 있는 양식이에요. 아직 아무 데로도 보내지지 않아요.'); return false;">
+    <!-- 작성하기를 누르면 수파베이스(js-studio) 「inquiries」 표로 보내져 작업대 문의함에 들어가요. 손님은 보내기만 할 수 있어요. -->
+    <form id="inq">
       <label class="t">개인정보 수집 및 이용 동의</label>
       <div class="agree">
         <p class="placeholder">여기에는 내 공방의 개인정보 처리방침 전문을 넣어야 해요.</p>
@@ -31,30 +30,55 @@
         <p>&nbsp;</p>
         <p style="color:#999">※ 개인정보보호위원회 '개인정보 처리방침 만들기' 서비스로 쉽게 만들 수 있어요.</p>
       </div>
-      <label class="opt" style="margin-top:6px"><input type="checkbox" required> 개인정보 수집 및 이용에 동의합니다.</label>
+      <label class="opt" style="margin-top:6px"><input type="checkbox" id="agree" required> 개인정보 수집 및 이용에 동의합니다.</label>
 
       <label class="t">문의 유형</label>
-      <label class="opt"><input type="radio" name="type"> 정규반</label>
-      <label class="opt"><input type="radio" name="type"> 짜맞춤 기초반</label>
-      <label class="opt"><input type="radio" name="type"> 짜맞춤 실무반</label>
-      <label class="opt"><input type="radio" name="type"> CNC 가구제작반</label>
-      <label class="opt"><input type="radio" name="type"> 가구 모델링반</label>
-      <label class="opt"><input type="radio" name="type"> 디자인 가구 제작반</label>
-      <label class="opt"><input type="radio" name="type"> 기타 문의</label>
+      <label class="opt"><input type="radio" name="type" value="정규반" required> 정규반</label>
+      <label class="opt"><input type="radio" name="type" value="짜맞춤 기초반"> 짜맞춤 기초반</label>
+      <label class="opt"><input type="radio" name="type" value="짜맞춤 실무반"> 짜맞춤 실무반</label>
+      <label class="opt"><input type="radio" name="type" value="CNC 가구제작반"> CNC 가구제작반</label>
+      <label class="opt"><input type="radio" name="type" value="가구 모델링반"> 가구 모델링반</label>
+      <label class="opt"><input type="radio" name="type" value="디자인 가구 제작반"> 디자인 가구 제작반</label>
+      <label class="opt"><input type="radio" name="type" value="기타 문의"> 기타 문의</label>
 
-      <label class="t">이름</label>
-      <input type="text">
+      <label class="t" for="nm">이름</label>
+      <input type="text" id="nm" maxlength="50" autocomplete="name" required>
 
       <label class="t">연락처</label>
-      <div class="tel"><input type="tel" maxlength="3"><span>-</span><input type="tel" maxlength="4"><span>-</span><input type="tel" maxlength="4"></div>
+      <div class="tel"><input type="tel" id="t1" maxlength="3" inputmode="numeric" aria-label="연락처 앞자리" required><span>-</span><input type="tel" id="t2" maxlength="4" inputmode="numeric" aria-label="연락처 가운데" required><span>-</span><input type="tel" id="t3" maxlength="4" inputmode="numeric" aria-label="연락처 끝자리" required></div>
 
-      <label class="t">내용</label>
-      <textarea></textarea>
+      <label class="t" for="msg">내용</label>
+      <textarea id="msg" maxlength="2000" required></textarea>
 
-      <div class="btn-wrap" style="margin-top:30px"><button class="btn-round" style="background:#fff;cursor:pointer">작성하기</button></div>
+      <div class="btn-wrap" style="margin-top:30px"><button class="btn-round" type="submit" style="background:#fff;cursor:pointer">작성하기</button></div>
+      <p id="sent" role="status" aria-live="polite" style="text-align:center;margin-top:14px;min-height:1.5em"></p>
     </form>
   </div>
 </div>
 <script src="common.js"></script>
+<script>
+/* 문의 보내기 — 수파베이스 js-studio 「inquiries」 표.
+   공개 키(publishable)는 표에 '보내기'만 허락돼 있어서 홈페이지에 넣어도 돼요. 읽기는 작업대 주인 로그인만 됩니다. */
+var SB_URL = 'https://rbfssawsmgwsqvckmaty.supabase.co';
+var SB_KEY = 'sb_publishable_uCIaUVQANUNzEwe3b82TcQ_7fDo-RCG';
+document.getElementById('inq').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, out = document.getElementById('sent'), btn = f.querySelector('button[type=submit]');
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var kind = (f.querySelector('input[name=type]:checked') || {}).value || '';
+  var body = { name: v('nm'), contact: [v('t1'), v('t2'), v('t3')].join('-'), kind: kind, message: v('msg'),
+               source: '홈페이지', consent: document.getElementById('agree').checked };
+  btn.disabled = true; out.textContent = '보내는 중이에요…';
+  fetch(SB_URL + '/rest/v1/inquiries', {
+    method: 'POST',
+    headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    btn.disabled = false;
+    if (r.ok) { f.reset(); out.textContent = '문의가 접수되었어요. 확인하고 연락드릴게요.'; }
+    else { out.textContent = '보내지 못했어요. 칸을 다시 확인해 주세요. (' + r.status + ')'; }
+  }).catch(function () { btn.disabled = false; out.textContent = '연결이 안 돼요. 잠시 뒤 다시 눌러 주세요.'; });
+});
+</script>
 </body>
 </html>
