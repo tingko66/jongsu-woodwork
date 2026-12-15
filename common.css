@@ -147,4 +147,8 @@ ul { list-style: none; }
   .logo svg { height: 44px; }
   .gnb > li > a { padding: 0 8px; font-size: 14.5px; }
   .gnb .sub { top: 62px; }
+  html, body { overflow-x: hidden; }
+  .info { padding: 30px 14px 20px; flex-wrap: wrap; gap: 12px; }
+  .info .col { width: auto; }
+  .site-footer .in { flex-wrap: wrap; gap: 10px; padding: 13px 14px 30px; }
 }
