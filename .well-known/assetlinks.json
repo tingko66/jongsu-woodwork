@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.jongsu_woodwork.twa",
+        "sha256_cert_fingerprints": ["17:61:B3:2E:FE:28:4F:22:79:53:18:A8:8E:47:46:F4:CB:B2:57:03:E8:DA:89:97:27:9B:82:50:E9:AD:D9:80"]
+      }
+    }]

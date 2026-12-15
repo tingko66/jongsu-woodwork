@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#770f00">
+<link rel="icon" type="image/png" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="JS studio 앱 설치">
+<meta property="og:description" content="안드로이드는 설치 파일로, 아이폰은 홈 화면에 추가로 설치해요.">
+<meta property="og:image" content="https://jongsu-woodwork.vercel.app/icons/icon-512.png">
+<title>JS studio 앱 설치</title>
+<style>
+  body { margin: 0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #f7f4ef; color: #222; line-height: 1.6; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 20px 40px; }
+  .top { text-align: center; }
+  .top img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  h1 { font-size: 24px; margin: 14px 0 4px; }
+  .sub { color: #666; margin: 0 0 22px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs button { flex: 1; padding: 12px; border: 2px solid #770f00; background: #fff; color: #770f00; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .tabs button.on { background: #770f00; color: #fff; }
+  .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card[hidden] { display: none; }
+  .btn { display: block; text-align: center; background: #770f00; color: #fff; text-decoration: none; padding: 15px; border-radius: 12px; font-size: 17px; font-weight: 700; margin: 4px 0 18px; }
+  ol { padding-left: 22px; margin: 0; }
+  ol li { margin-bottom: 10px; }
+  .note { background: #fff7e0; border-left: 4px solid #d9a400; padding: 10px 12px; border-radius: 6px; font-size: 14px; margin-top: 14px; }
+  .k { display: inline-block; border: 1px solid #bbb; border-radius: 5px; padding: 0 6px; font-size: 13px; background: #fafafa; }
+  .home { display: block; text-align: center; margin-top: 22px; color: #770f00; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="/icons/icon-512.png" alt="JS studio 아이콘">
+    <h1>JS studio 앱</h1>
+    <p class="sub">가구 공방 JS studio를 폰 앱으로 설치해요</p>
+  </div>
+
+  <div class="tabs">
+    <button type="button" data-t="and" class="on">안드로이드</button>
+    <button type="button" data-t="ios">아이폰</button>
+  </div>
+
+  <div class="card" id="and">
+    <a class="btn" href="/app/JS-studio.apk" download>⬇ 설치 파일 받기 (약 1MB)</a>
+    <ol>
+      <li>위 <b>설치 파일 받기</b>를 눌러요. "위험할 수 있는 파일" 경고가 나오면 <b>다운로드</b>를 눌러요.</li>
+      <li>다 받아지면 화면 아래의 <b>열기</b>를 눌러요. (안 보이면 <b>내 파일 › 다운로드</b>에서 <b>JS-studio.apk</b>를 눌러요.)</li>
+      <li>"이 출처의 앱 설치 허용" 화면이 나오면 <b>허용</b>을 켜고 뒤로 돌아와요.</li>
+      <li><b>설치</b>를 누르면 끝! 홈 화면에 <b>JS studio</b> 아이콘이 생겨요.</li>
+    </ol>
+    <p class="note">설치 파일이 걱정되면 설치 없이도 돼요. <b>크롬</b>으로 <a href="/">홈페이지</a>를 열고 오른쪽 위 <span class="k">⋮</span> › <b>앱 설치</b>(또는 홈 화면에 추가)를 눌러도 같은 앱이 생겨요.</p>
+  </div>
+
+  <div class="card" id="ios" hidden>
+    <ol>
+      <li>이 페이지를 <b>사파리</b>로 열어요. (카카오톡 안에서 열렸다면 오른쪽 아래 <span class="k">⋯</span> › <b>다른 브라우저로 열기</b>)</li>
+      <li>아래쪽 <span class="k">공유 ⬆︎</span> 단추를 눌러요.</li>
+      <li><b>홈 화면에 추가</b> › <b>추가</b>를 눌러요.</li>
+      <li>홈 화면에 <b>JS studio</b> 아이콘이 생겨요.</li>
+    </ol>
+    <p class="note">아이폰은 설치 파일(APK)을 쓸 수 없어서, 이 방법으로 설치해요.</p>
+  </div>
+
+  <a class="home" href="/">← 홈페이지로 가기</a>
+</div>
+<script>
+  (function () {
+    var bs = document.querySelectorAll('.tabs button');
+    function pick(t) {
+      bs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
+      document.getElementById('and').hidden = t !== 'and';
+      document.getElementById('ios').hidden = t !== 'ios';
+    }
+    bs.forEach(function (b) { b.onclick = function () { pick(b.getAttribute('data-t')); }; });
+    var ua = navigator.userAgent;
+    if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) pick('ios');
+  })();
+</script>
+</body>
+</html>
