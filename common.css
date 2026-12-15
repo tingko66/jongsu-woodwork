@@ -139,3 +139,12 @@ ul { list-style: none; }
 /* 참고 사진 안내 */
 .photo-credit { margin-top: 10px; font-size: 12px; opacity: .75; }
 .photo-credit a { color: inherit; }
+
+/* 폰 화면: 머리글이 화면 폭을 넘지 않게 (앱 설치 안내 창이 화면 안에 보이도록) */
+@media (max-width: 600px) {
+  .site-header { height: 64px; }
+  .site-header .in { padding: 0 6px !important; }
+  .logo svg { height: 44px; }
+  .gnb > li > a { padding: 0 8px; font-size: 14.5px; }
+  .gnb .sub { top: 62px; }
+}
